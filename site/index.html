@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>환경기능사 필기 기출</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA the CBT exam screen and its OMR answer sheet: red-ruled card, black filled bubbles
+   PICTURE the question itself, large, beside a live OMR sheet that fills as you answer
+   COLOUR white paper, ink black, OMR vermilion rules, blue for correct, red for wrong
+   TYPE IBM Plex Sans KR throughout, weight contrast for titles
+   LAYOUT laptop: question left, OMR sheet sticky right; phone: question, then OMR strip */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161b);--ink:light-dark(#16181d,#ebe9e4);--mute:light-dark(#5d6169,#a3a6ad);--omr:light-dark(#d8402a,#ff7a63);--omr2:light-dark(#fdeae6,#3a201b);--line:light-dark(#e6e2df,#2c2f36);--card:light-dark(#ffffff,#1b1e24);--ok:light-dark(#1d5fd0,#7aa8ff);--okbg:light-dark(#e8f0ff,#1b2740);--bad:light-dark(#c62828,#ff8a80);--badbg:light-dark(#fdecec,#3a1d1d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+img{max-width:100%;height:auto;background:#fff;border-radius:4px}
+.top{background:var(--omr);color:#fff;padding:14px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.top a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.top nav a{font-size:15px;font-weight:500;padding:8px 12px;border-radius:6px}
+.top nav a.on{background:rgba(255,255,255,.2)}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:21px;margin:0 0 12px;letter-spacing:-.01em}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:20px 0 4px}
+.stat{border-top:3px solid var(--omr);padding-top:8px}
+.stat b{display:block;font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.red{background:var(--omr);color:#fff;border-color:var(--omr)}
+.btn:disabled{opacity:.45;cursor:default}
+.exams{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+.exams button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.exams button:hover{background:var(--omr2)}
+.badge{font-size:13px;padding:2px 8px;border-radius:99px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge.pass{background:var(--okbg);color:var(--ok)}
+.badge.fail{background:var(--badbg);color:var(--bad)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--omr)}
+label.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+select{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}
+.bars{display:grid;gap:10px;margin-top:6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i span{display:block;height:100%;background:var(--omr)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
+.qtools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--omr);border-radius:10px}
+.page .pq{padding:18px clamp(14px,2vw,22px);border-bottom:1px solid var(--line)}
+.page .pq:not(.r){border-right:1px solid var(--line)}
+.page .qno{font-size:18px;margin-bottom:10px}
+.page .opt{min-height:44px;padding:8px 10px;font-size:16px}
+.page .opt .bub{width:24px;height:24px;font-size:13px}
+.subjh{grid-column:1/-1;background:var(--omr2);color:var(--omr);font-weight:700;text-align:center;padding:8px;border-bottom:1px solid var(--line)}
+.srow i[data-n]{cursor:pointer}
+.timer{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--omr)}
+.qcard{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--omr);border-radius:10px;padding:clamp(16px,2.6vw,28px)}
+.qno{font-size:clamp(20px,2.4vw,24px);font-weight:700;line-height:1.45;margin:0 0 14px}
+.qno span{color:var(--omr);margin-right:6px}
+.note{background:var(--omr2);border-radius:8px;padding:10px 12px;font-size:15px;margin:0 0 14px}
+.qimgs{display:grid;gap:10px;margin:0 0 16px;justify-items:start}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;min-height:52px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:17px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .bub{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--omr);color:var(--omr);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.pick .bub{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default;color:inherit}
+.opt img{display:block;margin-top:4px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:8px;font-weight:500}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--badbg);color:var(--bad)}
+.ai:empty{display:none}
+.ai{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;font-size:15.5px;white-space:pre-wrap}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:space-between}
+.omr{position:sticky;top:12px;background:var(--card);border:2px solid var(--omr);border-radius:10px;padding:12px;max-height:calc(100vh - 24px);overflow:auto}
+.omr h3{margin:0 0 8px;font-size:15px;color:var(--omr);display:flex;justify-content:space-between}
+.sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.srow{display:flex;align-items:center;gap:4px;padding:3px 2px;border:0;background:none;width:100%;border-bottom:1px solid var(--omr2);font-size:13px}
+.srow b{width:24px;text-align:right;color:var(--omr);font-variant-numeric:tabular-nums}
+.srow.cur{background:var(--omr2)}
+.srow i{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--omr);display:inline-block}
+.srow i.f{background:var(--ink);border-color:var(--ink)}
+.srow i.r{background:var(--ok);border-color:var(--ok)}
+.srow i.x{background:var(--bad);border-color:var(--bad)}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.score{font-size:clamp(64px,10vw,104px);font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.verdict{display:inline-block;margin-top:8px;font-size:20px;font-weight:700;padding:4px 14px;border-radius:8px}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.list .meta{font-size:13px;color:var(--mute)}
+.list .acts{display:flex;gap:6px}
+.list .acts .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.on{display:grid}
+.dlg div{background:var(--card);border-radius:12px;padding:22px;max-width:420px;width:100%}
+.dlg p{margin:0 0 16px}
+.foot{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px;padding-top:12px}
+.hide{display:none!important}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3 .panel:first-child{grid-column:1/-1}}
+@media(max-width:760px){.page{grid-template-columns:minmax(0,1fr)}.page .pq:not(.r){border-right:0}.quiz,.result{grid-template-columns:minmax(0,1fr)}.omr{position:static;max-height:none}.sheet{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.top nav{margin-left:0}.bar{grid-template-columns:6em minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:no-preference){.opt{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="#home">환경기능사 필기 기출</a>
+  <nav id="nav"><a href="#home" data-v="home">홈</a><a href="#quiz" data-v="quiz">풀이 중</a><a href="#wrong" data-v="wrong">오답노트</a></nav>
+</header>
+
+<main>
+<section id="v-home" class="band">
+  <h1>환경기능사 필기 기출 풀이</h1>
+  <p class="mute" id="loadmsg">문제를 불러오는 중…</p>
+  <div class="stats">
+    <div class="stat"><span class="small mute">푼 문항</span><b id="st-n">0</b></div>
+    <div class="stat"><span class="small mute">정답률</span><b id="st-r">–</b></div>
+    <div class="stat"><span class="small mute">오답노트</span><b id="st-w">0</b></div>
+    <div class="stat"><span class="small mute">본 모의고사</span><b id="st-e">0</b></div>
+  </div>
+  <div class="grid3">
+    <div class="panel">
+      <h2>회차별 모의고사</h2>
+      <p class="small mute" style="margin-top:-6px">60문항 · 60분 · 제출하면 채점합니다. 60점 이상이면 합격선입니다.</p>
+      <ul class="exams" id="exams"></ul>
+    </div>
+    <div class="panel">
+      <h2>과목별 · 랜덤 풀이</h2>
+      <p class="small mute" style="margin-top:-6px">한 문제씩 풀고 바로 정답을 확인합니다.</p>
+      <div id="subjs"></div>
+      <label class="row">문항 수 <select id="cnt"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label>
+      <label class="chk"><input type="checkbox" id="fresh" checked> 안 푼 문제 먼저</label>
+      <button class="btn pri" id="go-prac" style="width:100%;margin-top:8px">풀이 시작</button>
+    </div>
+    <div class="panel">
+      <h2>오답노트</h2>
+      <p class="small mute" style="margin-top:-6px">틀린 문제가 자동으로 쌓입니다. 다시 맞히면 기록이 남고, 직접 지울 수 있습니다.</p>
+      <p><b id="w-n" style="font-size:28px">0</b> 문항</p>
+      <button class="btn red" id="go-wrong" style="width:100%">오답만 다시 풀기</button>
+      <button class="btn" onclick="location.hash='wrong'" style="width:100%;margin-top:8px">목록 보기</button>
+      <h2 style="margin-top:22px">과목별 정답률</h2>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+  <p class="foot">문제 출처: www.comcbt.com 전자문제집 CBT PDF (2011~2016년, 19회). 정답은 PDF의 정답 표시를 그대로 옮겼고, 원본에 해설은 없습니다. <span id="savemsg">풀이 기록은 이 브라우저에 저장됩니다.</span></p>
+</section>
+
+<section id="v-quiz" class="band hide">
+  <div class="qhead"><div><b id="q-title"></b> <span class="mute small" id="q-prog"></span></div><div class="qtools"><select id="q-subj" aria-label="과목 바로가기"></select><span class="small" id="q-left"></span><div class="timer" id="timer"></div></div></div>
+  <div class="quiz">
+    <div>
+      <article class="qcard" id="qcard"></article>
+      <div class="nav">
+        <button class="btn" id="prev">← 이전</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn red" id="submit">제출하고 채점</button>
+          <button class="btn pri" id="next">다음 →</button>
+        </div>
+      </div>
+    </div>
+    <aside class="omr"><h3><span>답안지</span><span id="omr-n"></span></h3><div class="sheet" id="sheet"></div></aside>
+  </div>
+</section>
+
+<section id="v-result" class="band hide">
+  <div class="result">
+    <div class="panel">
+      <p class="mute" id="r-title" style="margin:0 0 6px"></p>
+      <div class="score" id="r-score"></div>
+      <div id="r-verdict" class="verdict"></div>
+      <p class="mute small" id="r-detail"></p>
+      <div class="bars" id="r-bars" style="margin-top:16px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn pri" id="r-review">틀린 문제 다시 보기</button><button class="btn" onclick="location.hash='home'">홈으로</button></div>
+    </div>
+    <div><h2>틀린 문제</h2><ul class="list" id="r-list"></ul></div>
+  </div>
+</section>
+
+<section id="v-wrong" class="band hide">
+  <h1>오답노트</h1>
+  <p class="mute" id="wl-sum"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px"><button class="btn red" id="wl-go">전체 다시 풀기</button><select id="wl-s" aria-label="과목"><option value="0">모든 과목</option></select></div>
+  <ul class="list" id="wl"></ul>
+</section>
+</main>
+
+<div class="dlg" id="dlg"><div><p id="dlg-t"></p><div style="display:flex;gap:8px;justify-content:flex-end;padding:0;background:none"><button class="btn" id="dlg-no">취소</button><button class="btn pri" id="dlg-ok">확인</button></div></div></div>
+
+<script>
+{
+const SUBJ={1:'대기오염방지',2:'폐수처리',3:'폐기물처리',4:'소음진동'};
+const MK=['①','②','③','④'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeImg=p=>/^images\/[\w\-\/]+\.(png|jpe?g|gif)$/i.test(p)?p:'';
+const fmtDate=d=>{const[y,m,dd]=d.split('-');return `${y}년 ${+m}월 ${+dd}일`};
+let QS=[],BY={},EXAMS=[];
+// 저장: {a:{id:[시도,정답수,마지막선택,시각]}, w:{id:[틀린횟수,시각]}, e:{date:[점수,시각]}, x:{id:해설}, t:시각}
+let S={a:{},w:{},e:{},x:{},t:0};
+let db=null,uid=null,saving=false,dirty=false,saveTimer=null;
+try{const v=JSON.parse(localStorage.getItem('envq')||'null');if(v&&v.a)S=Object.assign(S,v)}catch(e){}
+function save(){
+  S.t=Date.now();
+  try{localStorage.setItem('envq',JSON.stringify(S))}catch(e){}
+  dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(flush,1500);
+}
+async function flush(){
+  if(!db||!uid||saving||!dirty)return;
+  saving=true;dirty=false;
+  try{await db.doc('data/users/'+uid+'/state').set({v:JSON.stringify({a:S.a,w:S.w,e:S.e,t:S.t})})}
+  catch(e){dirty=true}
+  saving=false;if(dirty)saveTimer=setTimeout(flush,3000);
+}
+async function connect(){
+  try{
+    const user=await window.claude?.use?.('user');db=await window.claude?.use?.('db');
+    if(!db||!user)return;
+    uid=await user.id();if(!uid){db=null;return}
+    const snap=await db.doc('data/users/'+uid+'/state').get();
+    const d=snap&&(snap.data?snap.data():snap);
+    if(d&&d.v){const r=JSON.parse(d.v);if((r.t||0)>(S.t||0)){S.a=r.a||{};S.w=r.w||{};S.e=r.e||{};S.t=r.t;try{localStorage.setItem('envq',JSON.stringify(S))}catch(e){}}else dirty=true}
+    $('savemsg').textContent='풀이 기록은 내 계정에 저장되어 다른 기기에서도 이어집니다.';
+    renderHome();flush();
+  }catch(e){db=null}
+}
+
+// ---------- 홈 ----------
+function renderHome(){
+  const ids=Object.keys(S.a),tries=ids.reduce((n,k)=>n+S.a[k][0],0),ok=ids.reduce((n,k)=>n+S.a[k][1],0);
+  $('st-n').textContent=ids.length.toLocaleString();
+  $('st-r').textContent=tries?Math.round(ok/tries*100)+'%':'–';
+  $('st-w').textContent=$('w-n').textContent=Object.keys(S.w).length;
+  $('st-e').textContent=Object.keys(S.e).length;
+  $('go-wrong').disabled=!Object.keys(S.w).length;
+  $('exams').innerHTML=EXAMS.map(d=>{const r=S.e[d];return `<li><button data-exam="${esc(d)}"><span>${esc(fmtDate(d))}</span>${r?`<span class="badge ${r[0]>=60?'pass':'fail'}">${r[0]}점</span>`:'<span class="badge mute">안 봄</span>'}</button></li>`}).join('');
+  const bs=[1,2,3,4].map(s=>{let t=0,o=0;for(const k in S.a){if(BY[k]&&BY[k].s===s){t+=S.a[k][0];o+=S.a[k][1]}}return{s,t,o}});
+  $('bars').innerHTML=bs.map(b=>`<div class="bar"><span>${SUBJ[b.s]}</span><i><span style="width:${b.t?Math.round(b.o/b.t*100):0}%"></span></i><em>${b.t?Math.round(b.o/b.t*100)+'%':'–'}</em></div>`).join('');
+}
+$('subjs').innerHTML=[1,2,3,4].map(s=>`<label class="chk"><input type="checkbox" class="sj" value="${s}" checked> ${s}과목 ${SUBJ[s]}</label>`).join('');
+$('exams').addEventListener('click',e=>{const b=e.target.closest('[data-exam]');if(b)startMock(b.dataset.exam)});
+$('go-prac').onclick=()=>{
+  const ss=[...document.querySelectorAll('.sj:checked')].map(i=>+i.value);
+  if(!ss.length){ask('과목을 하나 이상 고르세요.',null);return}
+  let pool=QS.filter(q=>ss.includes(q.s));shuffle(pool);
+  if($('fresh').checked)pool.sort((a,b)=>(S.a[a.id]?1:0)-(S.a[b.id]?1:0));
+  const n=+$('cnt').value;
+  start({mode:'practice',title:ss.length===4?'전 과목 랜덤':ss.map(s=>SUBJ[s]).join('·'),ids:pool.slice(0,n).map(q=>q.id)});
+};
+$('go-wrong').onclick=()=>startWrong(0);
+function startWrong(s){
+  const ids=Object.keys(S.w).filter(k=>BY[k]&&(!s||BY[k].s===s));
+  if(!ids.length)return;shuffle(ids);
+  start({mode:'practice',title:'오답 다시 풀기',ids});
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// ---------- 풀이 ----------
+let Q=null,tick=null;
+function startMock(d){
+  const go=()=>start({mode:'mock',title:fmtDate(d)+' 모의고사',date:d,ids:QS.filter(q=>q.d===d).sort((a,b)=>a.n-b.n).map(q=>q.id),limit:3600});
+  if(Q&&!Q.done&&Q.mode==='mock')ask('진행 중인 모의고사가 있습니다. 새로 시작할까요?',go);else go();
+}
+function start(o){Q=Object.assign({picks:{},idx:0,started:Date.now(),done:false,ai:{}},o);location.hash='quiz';showQ()}
+const PER=6;
+function qHTML(q,num,pick,reveal){
+  const img=(arr)=>arr.map(p=>safeImg(p)?`<img src="${esc(safeImg(p))}" alt="문제 그림" loading="lazy">`:'').join('');
+  let h=`<p class="qno"><span>${num}.</span>${esc(q.q)}</p>`;
+  if(q.note)h+=`<p class="note">원본 메모: ${esc(q.note)}</p>`;
+  if(q.qi.length)h+=`<div class="qimgs">${img(q.qi)}</div>`;
+  h+='<div class="opts">'+q.o.map((o,i)=>{const n=i+1;let c='opt';if(pick===n)c+=' pick';if(reveal){if(n===q.a)c+=' right';else if(pick===n)c+=' wrong'}
+    return `<button class="${c}" data-id="${esc(q.id)}" data-n="${n}" ${reveal?'disabled':''}><span class="bub">${n}</span><span>${esc(o.t)}${img(o.i)}</span></button>`}).join('')+'</div>';
+  return h;
+}
+function showPage(){
+  const pg=Math.floor(Q.idx/PER),ids=Q.ids.slice(pg*PER,pg*PER+PER),pages=Math.ceil(Q.ids.length/PER);
+  $('q-title').textContent=Q.title;
+  $('q-prog').textContent=`${pg+1} / ${pages}쪽`;
+  let h='',col=0;
+  ids.forEach((id,k)=>{const q=BY[id],i=pg*PER+k;
+    if(i===0||BY[Q.ids[i-1]].s!==q.s){if(col)h+='<div class="pq"></div>';col=0;h+=`<div class="subjh">${q.s}과목 : ${SUBJ[q.s]}</div>`}
+    h+=`<div class="pq${col?' r':''}" id="pq-${i}">${qHTML(q,i+1,Q.picks[id],false)}</div>`;col^=1});
+  $('qcard').className='page';$('qcard').innerHTML=h;
+  $('prev').disabled=pg===0;
+  $('next').textContent='다음 →';$('next').disabled=pg===pages-1;
+  $('submit').classList.remove('hide');
+  renderSheet();timer();
+}
+function showQ(){
+  if(!Q){location.hash='home';return}
+  const subs=[...new Set(Q.ids.map(id=>BY[id].s))];
+  $('q-subj').classList.toggle('hide',Q.mode!=='mock'||subs.length<2);
+  $('q-subj').innerHTML=subs.map(s=>{const n=Q.ids.filter(id=>BY[id].s===s).length,cur=BY[Q.ids[Q.idx]].s===s;return `<option value="${s}" ${cur?'selected':''}>${s}과목 ${SUBJ[s]} (${n}문항)</option>`}).join('');
+  $('q-left').textContent=Q.mode==='mock'?`남은 문항 ${Q.ids.length-Object.keys(Q.picks).length}`:'';
+  if(Q.mode==='mock')return showPage();
+  $('qcard').className='qcard';
+  const q=BY[Q.ids[Q.idx]],pick=Q.picks[q.id],reveal=Q.mode==='practice'&&pick!=null;
+  $('q-title').textContent=Q.title;
+  $('q-prog').textContent=`${Q.idx+1} / ${Q.ids.length}`;
+  let h=`<p class="small mute" style="margin:0 0 6px">${esc(fmtDate(q.d))} · ${q.s}과목 ${SUBJ[q.s]} · ${q.n}번</p>`+qHTML(q,Q.idx+1,pick,reveal);
+  if(reveal){
+    h+=pick===q.a?`<div class="fb ok">정답입니다. (${MK[q.a-1]})</div>`:`<div class="fb no">틀렸습니다. 정답은 ${MK[q.a-1]} 입니다.</div>`;
+    h+=`<div class="ai" id="ai">${S.x[q.id]?esc(S.x[q.id]):''}</div><button class="btn hide" id="ai-btn" style="margin-top:8px">AI 해설 보기</button>`;
+  }
+  $('qcard').innerHTML=h;
+  if(reveal)setupAI(q);
+  $('prev').disabled=Q.idx===0;
+  const last=Q.idx===Q.ids.length-1;
+  $('next').textContent=last?(Q.mode==='practice'?'결과 보기':'마지막 문항'):'다음 →';
+  $('next').disabled=last&&Q.mode==='mock';
+  $('submit').classList.toggle('hide',Q.mode!=='mock');
+  renderSheet();timer();
+}
+function renderSheet(){
+  const answered=Object.keys(Q.picks).length;
+  $('omr-n').textContent=`${answered}/${Q.ids.length}`;
+  $('sheet').innerHTML=Q.ids.map((id,i)=>{const p=Q.picks[id],a=BY[id].a;const rev=Q.mode==='practice'&&p!=null;
+    return `<button class="srow${i===Q.idx?' cur':''}" data-i="${i}" aria-label="${i+1}번"><b>${i+1}</b>${[1,2,3,4].map(n=>`<i class="${rev?(n===a?'r':(n===p?'x':'')):(n===p?'f':'')}"${Q.mode==='mock'&&!Q.done?` data-n="${n}" title="${n}번으로 표시"`:''}></i>`).join('')}</button>`}).join('');
+}
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;
+  if(e.target.dataset.n&&Q.mode==='mock'&&!Q.done){Q.picks[Q.ids[i]]=+e.target.dataset.n}
+  const samePage=Q.mode==='mock'&&Math.floor(i/PER)===Math.floor(Q.idx/PER);Q.idx=i;showQ();
+  if(Q.mode==='mock'){const el=$('pq-'+i);if(el&&!samePage)el.scrollIntoView({block:'start'});else if(el&&!e.target.dataset.n)el.scrollIntoView({block:'nearest'})}});
+$('q-subj').onchange=()=>{const s=+$('q-subj').value;Q.idx=Q.ids.findIndex(id=>BY[id].s===s);showQ();const el=$('pq-'+Q.idx);if(el)el.scrollIntoView({block:'start'})};
+$('qcard').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||b.disabled||!Q||Q.done)return;
+  const q=BY[b.dataset.id||Q.ids[Q.idx]],n=+b.dataset.n;
+  Q.picks[q.id]=n;
+  if(Q.mode==='mock'){Q.idx=Q.ids.indexOf(q.id);const y=window.scrollY;showQ();window.scrollTo(0,y);return}
+  if(Q.mode==='practice'){record(q,n);save()}
+  showQ();
+});
+function record(q,n){
+  const r=S.a[q.id]||[0,0,0,0];r[0]++;if(n===q.a)r[1]++;r[2]=n;r[3]=Date.now();S.a[q.id]=r;
+  if(n!==q.a){const w=S.w[q.id]||[0,0];w[0]++;w[1]=Date.now();S.w[q.id]=w}
+}
+$('prev').onclick=()=>{if(Q.mode==='mock'){const pg=Math.floor(Q.idx/PER);if(pg>0){Q.idx=(pg-1)*PER;showQ();window.scrollTo(0,0)}}else if(Q.idx>0){Q.idx--;showQ()}};
+$('next').onclick=()=>{if(Q.mode==='mock'){const pg=Math.floor(Q.idx/PER);if((pg+1)*PER<Q.ids.length){Q.idx=(pg+1)*PER;showQ();window.scrollTo(0,0)}}else if(Q.idx<Q.ids.length-1){Q.idx++;showQ()}else finish()};
+$('submit').onclick=()=>{const left=Q.ids.length-Object.keys(Q.picks).length;ask(left?`아직 ${left}문항을 풀지 않았습니다. 제출하고 채점할까요?`:'제출하고 채점할까요?',finish)};
+function timer(){
+  clearInterval(tick);
+  if(!Q||Q.mode!=='mock'||Q.done){$('timer').textContent='';return}
+  const f=()=>{const left=Math.max(0,Q.limit-Math.floor((Date.now()-Q.started)/1000));
+    const el=Math.floor((Date.now()-Q.started)/1000),mm=x=>`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`;
+    $('timer').textContent=`경과 ${mm(el)} · 남은 ${mm(left)}`;
+    if(left===0){clearInterval(tick);finish()}};
+  f();tick=setInterval(f,1000);
+}
+function finish(){
+  if(!Q||Q.done)return;
+  Q.done=true;clearInterval(tick);
+  if(Q.mode==='mock'){for(const id of Q.ids){const p=Q.picks[id];if(p!=null)record(BY[id],p);else{const w=S.w[id]||[0,0];w[0]++;w[1]=Date.now();S.w[id]=w}}}
+  const ok=Q.ids.filter(id=>Q.picks[id]===BY[id].a).length,score=Math.round(ok/Q.ids.length*100);
+  if(Q.mode==='mock')S.e[Q.date]=[score,Date.now()];
+  save();
+  $('r-title').textContent=Q.title;
+  $('r-score').textContent=score+'점';
+  const v=$('r-verdict');v.textContent=score>=60?'합격선 넘음':'합격선 미달';v.className='verdict badge '+(score>=60?'pass':'fail');
+  $('r-detail').textContent=`${Q.ids.length}문항 중 ${ok}문항 정답`+(Q.mode==='mock'?` · 걸린 시간 ${Math.ceil((Date.now()-Q.started)/60000)}분`:'');
+  $('r-bars').innerHTML=[1,2,3,4].map(s=>{const ids=Q.ids.filter(id=>BY[id].s===s);if(!ids.length)return'';const o=ids.filter(id=>Q.picks[id]===BY[id].a).length;
+    return `<div class="bar"><span>${SUBJ[s]}</span><i><span style="width:${Math.round(o/ids.length*100)}%"></span></i><em>${o}/${ids.length}</em></div>`}).join('');
+  const wr=Q.ids.filter(id=>Q.picks[id]!==BY[id].a);
+  $('r-list').innerHTML=wr.length?wr.map(id=>{const q=BY[id],p=Q.picks[id];return `<li><div><div class="meta">${q.s}과목 · ${esc(fmtDate(q.d))} ${q.n}번</div>${esc(q.q)}<div class="meta">내 답 ${p?MK[p-1]:'안 씀'} · 정답 ${MK[q.a-1]} ${esc(q.o[q.a-1].t)}</div></div></li>`}).join(''):'<li class="empty">틀린 문제가 없습니다.</li>';
+  $('r-review').disabled=!wr.length;
+  $('r-review').onclick=()=>start({mode:'practice',title:'방금 틀린 문제',ids:wr});
+  location.hash='result';
+}
+
+// ---------- AI 해설 ----------
+async function setupAI(q){
+  const btn=$('ai-btn'),box=$('ai');if(!btn)return;
+  if(S.x[q.id]){box.textContent='';box.append('AI 해설 (틀릴 수 있음)\n'+S.x[q.id]);return}
+  const sample=await window.claude?.use?.('sample');
+  if(!sample||!$('ai-btn')||BY[Q.ids[Q.idx]]!==q)return;
+  btn.classList.remove('hide');
+  btn.onclick=async()=>{
+    btn.disabled=true;box.textContent='해설을 쓰는 중…';
+    const prompt=`환경기능사 필기 기출문제의 해설을 한국어로 써 주세요.\n문제: ${q.q}\n${q.o.map((o,i)=>MK[i]+' '+(o.t||'(그림 보기)')).join('\n')}\n표시된 정답: ${MK[q.a-1]}\n${q.qi.length||q.o.some(o=>o.i.length)?'참고: 이 문제에는 그림이 있지만 그림은 전달되지 않았습니다.\n':''}${q.note?'원본 메모: '+q.note+'\n':''}\n조건: 정답의 근거를 3~6문장으로 설명하고, 계산 문제면 식과 계산 과정을 보여 주세요. 오답 보기가 왜 틀렸는지 짧게 덧붙이세요. 확실하지 않은 부분은 "확실하지 않음"이라고 쓰고, 표시된 정답이 틀려 보이면 그렇게 말해 주세요. 마크다운 기호 없이 일반 문장으로 쓰세요.`;
+    try{
+      const r=await sample(prompt,{onText:({text})=>{box.textContent='AI 해설 (틀릴 수 있음)\n'+text}});
+      S.x[q.id]=r.text;try{localStorage.setItem('envq',JSON.stringify(S))}catch(e){}
+      box.textContent='AI 해설 (틀릴 수 있음)\n'+r.text;btn.classList.add('hide');
+    }catch(e){box.textContent=e&&e.code==='not_granted'?'AI 해설을 쓸 수 없습니다.':'해설을 받지 못했습니다. 잠시 뒤 다시 눌러 주세요.';btn.disabled=false}
+  };
+}
+
+// ---------- 오답노트 ----------
+$('wl-s').innerHTML+= [1,2,3,4].map(s=>`<option value="${s}">${s}과목 ${SUBJ[s]}</option>`).join('');
+$('wl-s').onchange=renderWrong;
+$('wl-go').onclick=()=>startWrong(+$('wl-s').value);
+function renderWrong(){
+  const s=+$('wl-s').value;
+  const ids=Object.keys(S.w).filter(k=>BY[k]&&(!s||BY[k].s===s)).sort((a,b)=>S.w[b][0]-S.w[a][0]||S.w[b][1]-S.w[a][1]);
+  $('wl-sum').textContent=`${ids.length}문항 · 많이 틀린 순`;
+  $('wl-go').disabled=!ids.length;
+  $('wl').innerHTML=ids.length?ids.map(id=>{const q=BY[id],w=S.w[id],a=S.a[id];return `<li><div><div class="meta">${q.s}과목 ${SUBJ[q.s]} · ${esc(fmtDate(q.d))} ${q.n}번 · ${w[0]}번 틀림${a?` · 맞힌 횟수 ${a[1]}`:''}</div>${esc(q.q)}<div class="meta">정답 ${MK[q.a-1]} ${esc(q.o[q.a-1].t)}</div></div><div class="acts"><button class="btn" data-solve="${esc(id)}">풀기</button><button class="btn" data-del="${esc(id)}">지우기</button></div></li>`}).join(''):'<li class="empty">오답노트가 비어 있습니다. 문제를 풀면 틀린 문제가 여기에 쌓입니다.</li>';
+}
+$('wl').addEventListener('click',e=>{
+  const sv=e.target.closest('[data-solve]'),dl=e.target.closest('[data-del]');
+  if(sv)start({mode:'practice',title:'오답 다시 풀기',ids:[sv.dataset.solve]});
+  if(dl){delete S.w[dl.dataset.del];save();renderWrong()}
+});
+
+// ---------- 공통 ----------
+let dlgFn=null;
+function ask(t,fn){$('dlg-t').textContent=t;dlgFn=fn;$('dlg-no').classList.toggle('hide',!fn);$('dlg').classList.add('on');$('dlg-ok').focus()}
+$('dlg-ok').onclick=()=>{$('dlg').classList.remove('on');const f=dlgFn;dlgFn=null;if(f)f()};
+$('dlg-no').onclick=()=>{$('dlg').classList.remove('on');dlgFn=null};
+document.addEventListener('keydown',e=>{
+  if($('dlg').classList.contains('on')){if(e.key==='Escape')$('dlg-no').click();return}
+  if(location.hash!=='#quiz'||!Q||Q.done)return;
+  if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();
+  else if('1234'.includes(e.key)&&e.key.length===1&&!/SELECT|INPUT/.test(document.activeElement.tagName)){const b=document.querySelector(`.opt[data-id="${CSS.escape(Q.ids[Q.idx])}"][data-n="${e.key}"]`);if(b&&!b.disabled)b.click()}
+});
+function route(){
+  let v=(location.hash||'#home').slice(1);
+  if(!['home','quiz','result','wrong'].includes(v))v='home';
+  if(v==='quiz'&&!Q)v='home';
+  if(v==='result'&&!(Q&&Q.done))v='home';
+  for(const s of ['home','quiz','result','wrong'])$('v-'+s).classList.toggle('hide',s!==v);
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  $('nav').querySelector('[data-v=quiz]').classList.toggle('hide',!(Q&&!Q.done));
+  if(v==='home')renderHome();if(v==='wrong')renderWrong();if(v==='quiz')showQ();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+window.claude?.hot?.snapshot?.(()=>({Q}));
+
+async function boot(hot){
+  try{
+    const res=await fetch('questions.json');
+    if(!res.ok)throw new Error(res.status);
+    const reader=res.body.getReader(),chunks=[];let got=0;
+    for(;;){const{done,value}=await reader.read();if(done)break;chunks.push(value);got+=value.length;$('loadmsg').textContent=`문제를 불러오는 중… ${Math.round(got/1024)}KB`}
+    const buf=new Uint8Array(got);let o=0;for(const c of chunks){buf.set(c,o);o+=c.length}
+    QS=JSON.parse(new TextDecoder().decode(buf));
+  }catch(e){$('loadmsg').textContent='문제 파일을 불러오지 못했습니다. 새로고침해 주세요.';return}
+  for(const q of QS)BY[q.id]=q;
+  EXAMS=[...new Set(QS.map(q=>q.d))].sort().reverse();
+  $('loadmsg').textContent=`2011~2016년 ${EXAMS.length}회 · ${QS.length.toLocaleString()}문항 · 과목: 대기오염방지 15 · 폐수처리 20 · 폐기물처리 20 · 소음진동 5문항`;
+  if(hot&&hot.Q&&hot.Q.ids&&hot.Q.ids.every(id=>BY[id]))Q=hot.Q;
+  route();connect();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
